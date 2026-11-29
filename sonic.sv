@@ -138,8 +138,6 @@ module pos_counter(
             default: next_state = S0;
         endcase
     end
-    logic [31:0] temp_distance;
-    assign temp_distance = distance_register * 17 / 1000;
-    assign distance_count = temp_distance[19:0];// * 17 / 1000; // Avoid non-constant real-value error
+    assign distance_count = distance_register * 17 / 1000;// * 17 / 1000; // Avoid non-constant real-value error
     // TODO: trace the code and calculate the distance, output it to <distance_count>
 endmodule
